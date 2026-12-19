@@ -170,6 +170,20 @@ class CustomerItem {
   });
 }
 
+class _ModuleItem {
+  final String title;
+  final IconData icon;
+  final String perm;
+  final Widget Function()? builder;
+
+  _ModuleItem({
+    required this.title,
+    required this.icon,
+    required this.perm,
+    this.builder,
+  });
+}
+
 // ==================== Auth Service ====================
 class AuthService {
   static Future<AuthResult> login(String username, String password) async {
@@ -692,10 +706,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: AppColors.error.withOpacity(0.08),
+                            color: AppColors.error.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
-                              color: AppColors.error.withOpacity(0.4),
+                              color: AppColors.error.withValues(alpha: 0.4),
                             ),
                           ),
                           child: Text(
@@ -853,7 +867,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   children: [
                     CircleAvatar(
                       radius: 26,
-                      backgroundColor: AppColors.primary.withOpacity(0.12),
+                      backgroundColor:
+                          AppColors.primary.withValues(alpha: 0.12),
                       child: const Icon(Icons.person,
                           color: AppColors.primary, size: 28),
                     ),
@@ -885,7 +900,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(
-                        color: AppColors.success.withOpacity(0.12),
+                        color: AppColors.success.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
@@ -988,7 +1003,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: color.withOpacity(0.12),
+                color: color.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(icon, color: color, size: 22),
@@ -1026,78 +1041,77 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   List<Widget> _buildModules(AppUser user) {
-    final modules = <Map<String, dynamic>>[
-      {
-        'title': 'العملاء والمناطق',
-        'icon': Icons.people_outline,
-        'perm': 'customer.view',
-        'screen': () => CustomersScreen(user: user),
-      },
-      {
-        'title': 'الأسعار والتعرفة',
-        'icon': Icons.price_change_outlined,
-        'perm': 'customer.view',
-        'screen': () => PricesScreen(user: user),
-      },
-      {
-        'title': 'إصدار فاتورة',
-        'icon': Icons.post_add_outlined,
-        'perm': 'invoice.create',
-      },
-      {
-        'title': 'الفواتير',
-        'icon': Icons.receipt_long_outlined,
-        'perm': 'invoice.view',
-      },
-      {
-        'title': 'التحصيل والمدفوعات',
-        'icon': Icons.payments_outlined,
-        'perm': 'payment.create',
-      },
-      {
-        'title': 'قواعد التوزيع',
-        'icon': Icons.call_split,
-        'perm': 'distribution.rule.manage',
-      },
-      {
-        'title': 'المستحقات والصرف',
-        'icon': Icons.account_balance_outlined,
-        'perm': 'distribution.view',
-      },
-      {
-        'title': 'الموظفون',
-        'icon': Icons.badge_outlined,
-        'perm': 'employee.manage',
-      },
-      {
-        'title': 'الرواتب والسلف',
-        'icon': Icons.money_outlined,
-        'perm': 'salary.manage',
-      },
-      {
-        'title': 'المصروفات والصندوق',
-        'icon': Icons.request_quote_outlined,
-        'perm': 'expense.manage',
-      },
-      {
-        'title': 'التقارير',
-        'icon': Icons.bar_chart_outlined,
-        'perm': 'report.profit_loss',
-      },
-      {
-        'title': 'الإعدادات والصلاحيات',
-        'icon': Icons.settings_outlined,
-        'perm': 'settings.manage',
-      },
-      {
-        'title': 'النسخ الاحتياطي',
-        'icon': Icons.backup_outlined,
-        'perm': 'backup.create',
-      },
+    final modules = <_ModuleItem>[
+      _ModuleItem(
+        title: 'العملاء والمناطق',
+        icon: Icons.people_outline,
+        perm: 'customer.view',
+        builder: () => CustomersScreen(user: user),
+      ),
+      _ModuleItem(
+        title: 'الأسعار والتعرفة',
+        icon: Icons.price_change_outlined,
+        perm: 'customer.view',
+        builder: () => PricesScreen(user: user),
+      ),
+      const _ModuleItem(
+        title: 'إصدار فاتورة',
+        icon: Icons.post_add_outlined,
+        perm: 'invoice.create',
+      ),
+      const _ModuleItem(
+        title: 'الفواتير',
+        icon: Icons.receipt_long_outlined,
+        perm: 'invoice.view',
+      ),
+      const _ModuleItem(
+        title: 'التحصيل والمدفوعات',
+        icon: Icons.payments_outlined,
+        perm: 'payment.create',
+      ),
+      const _ModuleItem(
+        title: 'قواعد التوزيع',
+        icon: Icons.call_split,
+        perm: 'distribution.rule.manage',
+      ),
+      const _ModuleItem(
+        title: 'المستحقات والصرف',
+        icon: Icons.account_balance_outlined,
+        perm: 'distribution.view',
+      ),
+      const _ModuleItem(
+        title: 'الموظفون',
+        icon: Icons.badge_outlined,
+        perm: 'employee.manage',
+      ),
+      const _ModuleItem(
+        title: 'الرواتب والسلف',
+        icon: Icons.money_outlined,
+        perm: 'salary.manage',
+      ),
+      const _ModuleItem(
+        title: 'المصروفات والصندوق',
+        icon: Icons.request_quote_outlined,
+        perm: 'expense.manage',
+      ),
+      const _ModuleItem(
+        title: 'التقارير',
+        icon: Icons.bar_chart_outlined,
+        perm: 'report.profit_loss',
+      ),
+      const _ModuleItem(
+        title: 'الإعدادات والصلاحيات',
+        icon: Icons.settings_outlined,
+        perm: 'settings.manage',
+      ),
+      const _ModuleItem(
+        title: 'النسخ الاحتياطي',
+        icon: Icons.backup_outlined,
+        perm: 'backup.create',
+      ),
     ];
 
-    final visible =
-        modules.where((m) => user.can(m['perm'] as String)).toList();
+    final visible = modules.where((m) => user.can(m.perm)).toList();
 
     if (visible.isEmpty) {
       return [
@@ -1119,11 +1133,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
         margin: const EdgeInsets.only(bottom: 10),
         child: ListTile(
           leading: CircleAvatar(
-            backgroundColor: AppColors.primary.withOpacity(0.10),
-            child: Icon(m['icon'] as IconData, color: AppColors.primary),
+            backgroundColor: AppColors.primary.withValues(alpha: 0.10),
+            child: Icon(m.icon, color: AppColors.primary),
           ),
           title: Text(
-            m['title'] as String,
+            m.title,
             style: const TextStyle(
               fontWeight: FontWeight.w600,
               color: AppColors.textPrimary,
@@ -1132,16 +1146,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
           trailing: const Icon(Icons.arrow_forward_ios,
               size: 16, color: AppColors.textSecondary),
           onTap: () async {
-            if (m['screen'] != null) {
+            if (m.builder != null) {
               await Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => (m['screen'] as Function())),
+                MaterialPageRoute(builder: (_) => m.builder!()),
               );
               _loadStats();
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                      'وحدة «${m['title']}» ستُبنى في المراحل القادمة بإذن الله'),
+                      'وحدة «${m.title}» ستُبنى في المراحل القادمة بإذن الله'),
                   duration: const Duration(seconds: 2),
                 ),
               );
@@ -1181,7 +1195,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
   }
 
   Future<void> _reload() async {
-    setState(() => _loading = true);
+    if (mounted) setState(() => _loading = true);
     _areas = await CustomerService.getAreas();
     _customers = await CustomerService.getCustomers(search: _searchCtrl.text);
     if (!mounted) return;
@@ -1206,8 +1220,12 @@ class _CustomersScreenState extends State<CustomersScreen> {
     final addressCtrl = TextEditingController(text: existing?.address ?? '');
     final openingCtrl = TextEditingController(text: '0');
     final meterCtrl = TextEditingController();
-    int? selectedAreaId = existing?.areaId ??
-        (_areas.isNotEmpty ? _areas.first.id : null);
+
+    int? selectedAreaId = existing?.areaId;
+    if (selectedAreaId == null ||
+        !_areas.any((a) => a.id == selectedAreaId)) {
+      selectedAreaId = _areas.isNotEmpty ? _areas.first.id : null;
+    }
     bool isActive = existing == null ? true : existing.isActive == 1;
 
     final saved = await showDialog<bool>(
@@ -1239,7 +1257,8 @@ class _CustomersScreenState extends State<CustomersScreen> {
                     ),
                     const SizedBox(height: 10),
                     DropdownButtonFormField<int>(
-                      value: selectedAreaId,
+                      key: ValueKey('cust_area_$selectedAreaId'),
+                      initialValue: selectedAreaId,
                       decoration: const InputDecoration(labelText: 'المنطقة'),
                       items: _areas
                           .map((a) => DropdownMenuItem<int>(
@@ -1263,8 +1282,8 @@ class _CustomersScreenState extends State<CustomersScreen> {
                       const SizedBox(height: 10),
                       TextField(
                         controller: meterCtrl,
-                        decoration:
-                            const InputDecoration(labelText: 'رقم العداد (اختياري)'),
+                        decoration: const InputDecoration(
+                            labelText: 'رقم العداد (اختياري)'),
                       ),
                     ] else ...[
                       const SizedBox(height: 6),
@@ -1343,21 +1362,21 @@ class _CustomersScreenState extends State<CustomersScreen> {
                     Expanded(
                       child: TextField(
                         controller: nameCtrl,
-                        decoration:
-                            const InputDecoration(labelText: 'اسم منطقة جديدة'),
+                        decoration: const InputDecoration(
+                            labelText: 'اسم منطقة جديدة'),
                       ),
                     ),
                     const SizedBox(width: 8),
                     ElevatedButton(
                       onPressed: () async {
-                        final err =
-                            await CustomerService.addArea(widget.user, nameCtrl.text);
+                        final err = await CustomerService.addArea(
+                            widget.user, nameCtrl.text);
                         if (err != null) {
                           _snack(err);
                         } else {
                           nameCtrl.clear();
                           _areas = await CustomerService.getAreas();
-                          if (ctx.mounted) setState(() {});
+                          if (mounted) setState(() {});
                         }
                       },
                       child: const Text('إضافة'),
@@ -1371,7 +1390,8 @@ class _CustomersScreenState extends State<CustomersScreen> {
                   children: _areas
                       .map((a) => ListTile(
                             dense: true,
-                            leading: const Icon(Icons.location_on_outlined),
+                            leading:
+                                const Icon(Icons.location_on_outlined),
                             title: Text(a.name),
                           ))
                       .toList(),
@@ -1466,8 +1486,8 @@ class _CustomersScreenState extends State<CustomersScreen> {
                               margin: const EdgeInsets.only(bottom: 10),
                               child: ListTile(
                                 leading: CircleAvatar(
-                                  backgroundColor:
-                                      AppColors.primary.withOpacity(0.10),
+                                  backgroundColor: AppColors.primary
+                                      .withValues(alpha: 0.10),
                                   child: Text(
                                     c.name.isNotEmpty ? c.name[0] : '؟',
                                     style: const TextStyle(
@@ -1546,7 +1566,7 @@ class _PricesScreenState extends State<PricesScreen> {
   }
 
   Future<void> _reload() async {
-    setState(() => _loading = true);
+    if (mounted) setState(() => _loading = true);
     final db = await DatabaseHelper.instance.database;
 
     _defaultPrice = await PriceService.getEffectivePrice();
@@ -1576,7 +1596,7 @@ class _PricesScreenState extends State<PricesScreen> {
         TextEditingController(text: _defaultPrice.toStringAsFixed(0));
     int? serviceId =
         _serviceTypes.isNotEmpty ? _serviceTypes.first['id'] as int : null;
-    int? areaId = null;
+    int areaSelection = 0; // 0 = جميع المناطق
 
     final saved = await showDialog<bool>(
       context: context,
@@ -1597,7 +1617,8 @@ class _PricesScreenState extends State<PricesScreen> {
                 ),
                 const SizedBox(height: 10),
                 DropdownButtonFormField<int>(
-                  value: serviceId,
+                  key: ValueKey('price_service_$serviceId'),
+                  initialValue: serviceId,
                   decoration: const InputDecoration(labelText: 'نوع الخدمة'),
                   items: _serviceTypes
                       .map((s) => DropdownMenuItem<int>(
@@ -1608,20 +1629,24 @@ class _PricesScreenState extends State<PricesScreen> {
                   onChanged: (v) => setDState(() => serviceId = v),
                 ),
                 const SizedBox(height: 10),
-                DropdownButtonFormField<int?>(
-                  value: areaId,
-                  decoration: const InputDecoration(labelText: 'المنطقة (اختياري)'),
+                DropdownButtonFormField<int>(
+                  key: ValueKey('price_area_$areaSelection'),
+                  initialValue: areaSelection,
+                  decoration:
+                      const InputDecoration(labelText: 'المنطقة (اختياري)'),
                   items: [
-                    const DropdownMenuItem<int?>(
-                      value: null,
+                    const DropdownMenuItem<int>(
+                      value: 0,
                       child: Text('جميع المناطق'),
                     ),
-                    ..._areas.map((a) => DropdownMenuItem<int?>(
+                    ..._areas.map((a) => DropdownMenuItem<int>(
                           value: a.id,
                           child: Text(a.name),
                         )),
                   ],
-                  onChanged: (v) => setDState(() => areaId = v),
+                  onChanged: (v) => setDState(() {
+                    areaSelection = v ?? 0;
+                  }),
                 ),
               ],
             ),
@@ -1642,7 +1667,7 @@ class _PricesScreenState extends State<PricesScreen> {
                   user: widget.user,
                   pricePer1000l: price,
                   serviceTypeId: serviceId,
-                  areaId: areaId,
+                  areaId: areaSelection == 0 ? null : areaSelection,
                 );
                 if (err != null) {
                   _snack(err);
@@ -1745,8 +1770,7 @@ class _PricesScreenState extends State<PricesScreen> {
                   )
                 else
                   ..._rows.map((r) {
-                    final price =
-                        (r['price_per_1000l'] as num).toDouble();
+                    final price = (r['price_per_1000l'] as num).toDouble();
                     final service =
                         (r['service_name'] as String?) ?? 'جميع الخدمات';
                     final area =
@@ -1759,7 +1783,8 @@ class _PricesScreenState extends State<PricesScreen> {
                           child: Icon(Icons.price_change_outlined,
                               color: AppColors.primary),
                         ),
-                        title: Text('${price.toStringAsFixed(0)} ريال / 1000 لتر'),
+                        title: Text(
+                            '${price.toStringAsFixed(0)} ريال / 1000 لتر'),
                         subtitle: Text(
                           '$service • $area\nابتداءً من: ${r['effective_from']}',
                           style: const TextStyle(fontSize: 12),
@@ -1808,9 +1833,8 @@ class DatabaseHelper {
   }
 
   Future<void> ensureDefaultData(Database db) async {
-    final count = Sqflite.firstIntValue(
-            await db.rawQuery('SELECT COUNT(*) FROM price_list')) ??
-        0;
+    final rows = await db.rawQuery('SELECT COUNT(*) AS c FROM price_list');
+    final count = rows.isNotEmpty ? (rows.first['c'] as num).toInt() : 0;
     if (count == 0) {
       final today = DateTime.now().toIso8601String().substring(0, 10);
       await db.insert('price_list', {
